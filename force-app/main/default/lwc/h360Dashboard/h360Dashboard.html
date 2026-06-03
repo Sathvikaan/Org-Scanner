@@ -1,0 +1,281 @@
+<template>
+    <lightning-card>
+
+        <!-- ── IDLE STATE ─────────────────────────────────────────────── -->
+        <template if:true={isIdle}>
+            <div class="scanner-card">
+
+                <div class="card-header">
+                    <div class="header-icon">
+                        <lightning-icon icon-name="utility:apex" size="small" variant="inverse"></lightning-icon>
+                    </div>
+                    <div class="header-text">
+                        <p class="header-title">Headless 360</p>
+                        <p class="header-sub">Org readiness scanner</p>
+                    </div>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="body-icon-wrap">
+                        <lightning-icon icon-name="utility:search" size="medium" variant="inverse"></lightning-icon>
+                    </div>
+
+                    <p class="body-title">Full org readiness scan</p>
+                    <p class="body-sub">
+                        Scans Apex classes, flows, metadata fields,
+                        and integrations for Headless 360 readiness.
+                    </p>
+
+                    <div class="divider"></div>
+
+                    <div class="tile-grid">
+                        <div class="tile tile-apex">
+                            <lightning-icon icon-name="utility:apex" size="x-small" variant="inverse" class="tile-icon"></lightning-icon>
+                            <span class="tile-label">Apex classes</span>
+                        </div>
+                        <div class="tile tile-flow">
+                            <lightning-icon icon-name="utility:flow" size="x-small" variant="inverse" class="tile-icon"></lightning-icon>
+                            <span class="tile-label">Flows</span>
+                        </div>
+                        <div class="tile tile-meta">
+                            <lightning-icon icon-name="utility:database" size="x-small" variant="inverse" class="tile-icon"></lightning-icon>
+                            <span class="tile-label">Metadata</span>
+                        </div>
+                        <div class="tile tile-integ">
+                            <lightning-icon icon-name="utility:connected_apps" size="x-small" variant="inverse" class="tile-icon"></lightning-icon>
+                            <span class="tile-label">Integrations</span>
+                        </div>
+                    </div>
+
+                    <div class="button-wrap">
+                        <lightning-button
+                            variant="brand"
+                            label="Scan my org"
+                            icon-name="utility:apex"
+                            onclick={handleStartScan}
+                            class="scan-btn">
+                        </lightning-button>
+                    </div>
+
+                </div>
+            </div>
+        </template>
+
+        <!-- ── SCANNING STATE ────────────────────────────────────────── -->
+        <template if:true={isScanning}>
+            <div class="scanner-card">
+                <div class="card-header">
+                    <div class="header-icon">
+                        <lightning-icon icon-name="utility:apex" size="small" variant="inverse"></lightning-icon>
+                    </div>
+                    <div class="header-text">
+                        <p class="header-title">Headless 360</p>
+                        <p class="header-sub">Org readiness scanner</p>
+                    </div>
+                </div>
+                <div class="card-body scanning-body">
+                    <lightning-spinner alternative-text="Scanning..." size="medium" variant="brand"></lightning-spinner>
+                    <p class="body-title slds-m-top_large">{scanStatusLabel}</p>
+                    <p class="body-sub">Takes 3–5 minutes. Do not close this page.</p>
+                    <div class="divider"></div>
+                    <div class="progress-wrap">
+                        <div class="progress-track">
+                            <div class="progress-fill" style={progressBarStyle}></div>
+                        </div>
+                        <p class="progress-pct">{progressPct}%</p>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- ── COMPLETED STATE ───────────────────────────────────────── -->
+        <template if:true={isCompleted}>
+
+            <!-- Score banner -->
+            <div class="score-banner">
+                <div class="score-left">
+                    <p class="score-label">Overall score</p>
+                    <p class="score-number" style={scoreColorStyle}>{overallScore}<span class="score-denom">/100</span></p>
+                    <p class="score-tag" style={scoreColorStyle}>{scoreLabel}</p>
+                </div>
+                <div class="score-stats">
+                    <div class="stat-box stat-red">
+                        <p class="stat-num">{highPriorityCount}</p>
+                        <p class="stat-lab">High priority issues</p>
+                    </div>
+                    <div class="stat-box stat-blue">
+                        <p class="stat-num">{totalHours}</p>
+                        <p class="stat-lab">Est. hours to fix</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category cards -->
+            <div class="section-label">Category scores</div>
+            <div class="cat-grid">
+                <template for:each={categoryScores} for:item="cat">
+                    <div key={cat.id}
+                        class="cat-card"
+                        data-category={cat.id}
+                        onclick={handleCategoryCardClick}>
+                        <div class="cat-icon-wrap" style={cat.iconBgStyle}>
+                            <lightning-icon icon-name={cat.icon} size="x-small" variant="inverse"></lightning-icon>
+                        </div>
+                        <p class="cat-name">{cat.name}</p>
+                        <p class="cat-score" style={cat.colorStyle}>{cat.score}</p>
+                        <div class="cat-bar-track">
+                            <div class="cat-bar-fill" style={cat.barStyle}></div>
+                        </div>
+                        <p class="cat-status" style={cat.statusStyle}>{cat.status}</p>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Filters -->
+            <div class="section-label">
+                <span>Findings</span>
+                <lightning-button
+                    variant="neutral"
+                    label="Scan again"
+                    icon-name="utility:refresh"
+                    onclick={handleReset}
+                    class="scan-again-btn">
+                </lightning-button>
+            </div>
+            <div class="filters-row">
+                <div class="filter-item">
+                    <lightning-combobox
+                        label="Category"
+                        value={filterCategory}
+                        placeholder="All categories"
+                        options={categoryOptions}
+                        onchange={handleCategoryFilter}>
+                    </lightning-combobox>
+                </div>
+                <div class="filter-item">
+                    <lightning-combobox
+                        label="Priority"
+                        value={filterPriority}
+                        placeholder="All priorities"
+                        options={priorityOptions}
+                        onchange={handlePriorityFilter}>
+                    </lightning-combobox>
+                </div>
+                <div class="filter-item">
+                    <lightning-combobox
+                        label="Phase"
+                        value={filterPhase}
+                        placeholder="All phases"
+                        options={phaseOptions}
+                        onchange={handlePhaseFilter}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <!-- Findings table -->
+            <div class="findings-wrap">
+                <template if:true={hasFindings}>
+                    <p class="findings-count">{filteredFindings.length} findings</p>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={filteredFindings}
+                        columns={columns}
+                        hide-checkbox-column
+                        wrap-text-max-lines="3"
+                        onrowaction={handleRowAction}>
+                    </lightning-datatable>
+                </template>
+                <template if:false={hasFindings}>
+                    <div class="empty-findings">
+                        <lightning-icon icon-name="utility:check" variant="success" size="medium"></lightning-icon>
+                        <p class="empty-msg">No findings match this filter.</p>
+                    </div>
+                </template>
+            </div>
+
+        </template>
+
+        <!-- ── ERROR STATE ───────────────────────────────────────────── -->
+        <template if:true={hasError}>
+            <div class="scanner-card">
+                <div class="card-header">
+                    <div class="header-icon">
+                        <lightning-icon icon-name="utility:apex" size="small" variant="inverse"></lightning-icon>
+                    </div>
+                    <div class="header-text">
+                        <p class="header-title">Headless 360</p>
+                        <p class="header-sub">Org readiness scanner</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="error-icon-wrap">
+                        <lightning-icon icon-name="utility:error" size="medium" variant="error"></lightning-icon>
+                    </div>
+                    <p class="body-title">Something went wrong</p>
+                    <p class="body-sub error-msg">{errorMessage}</p>
+                    <div class="divider"></div>
+                    <div class="button-wrap">
+                        <lightning-button
+                            variant="brand"
+                            label="Try again"
+                            icon-name="utility:refresh"
+                            onclick={handleReset}
+                            class="scan-btn">
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- ── DETAIL MODAL ──────────────────────────────────────────── -->
+        <template if:true={showModal}>
+            <div class="modal-backdrop">
+                <section class="modal-box" role="dialog" tabindex="-1">
+                    <header class="modal-header">
+                        <div class="modal-header-text">
+                            <p class="modal-title">{selectedFinding.Finding_Type__c}</p>
+                            <p class="modal-meta">
+                                {selectedFinding.Class_Name__c} &bull; {selectedFinding.Category__c}
+                            </p>
+                        </div>
+                        <lightning-button-icon
+                            icon-name="utility:close"
+                            alternative-text="Close"
+                            variant="bare"
+                            onclick={closeModal}>
+                        </lightning-button-icon>
+                    </header>
+
+                    <div class="modal-body">
+                        <p class="modal-section-label">What was found</p>
+                        <p class="modal-text">{selectedFinding.Current_State__c}</p>
+
+                        <p class="modal-section-label">How to fix it</p>
+                        <p class="modal-text">{selectedFinding.Remediation_Action__c}</p>
+
+                        <div class="modal-meta-row">
+                            <div class="modal-meta-item">
+                                <p class="modal-section-label">Priority</p>
+                                <lightning-badge label={selectedFinding.Priority__c}></lightning-badge>
+                            </div>
+                            <div class="modal-meta-item">
+                                <p class="modal-section-label">Phase</p>
+                                <lightning-badge label={selectedFinding.Phase__c}></lightning-badge>
+                            </div>
+                            <div class="modal-meta-item">
+                                <p class="modal-section-label">Effort</p>
+                                <p class="modal-effort">{selectedFinding.Effort_Hours__c} hrs</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="modal-footer">
+                        <lightning-button label="Close" onclick={closeModal}></lightning-button>
+                    </footer>
+                </section>
+            </div>
+        </template>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,94 @@
+<template>
+    <lightning-card title="Headless 360 — Chart &amp; Report" icon-name="utility:chart">
+        <div class="slds-p-around_medium">
+
+            <!-- Loading -->
+            <template if:true={isLoading}>
+                <div class="slds-text-align_center slds-p-around_large">
+                    <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- No scan data yet -->
+            <template if:true={hasNoData}>
+                <div class="slds-text-align_center slds-p-around_large">
+                    <lightning-icon icon-name="utility:warning" variant="warning" size="medium"></lightning-icon>
+                    <p class="slds-m-top_small slds-text-color_weak">
+                        No completed scan found. Run a scan first.
+                    </p>
+                </div>
+            </template>
+
+            <!-- Data available -->
+            <template if:true={hasData}>
+
+                <!-- Org + date summary -->
+                <div class="slds-m-bottom_small">
+                    <p class="slds-text-body_small slds-text-color_weak">
+                        {orgName} &bull; Scanned {scanDate}
+                    </p>
+                    <p class="slds-text-heading_large" style={overallStyle}>
+                        {overallScore} / 100
+                        <span class="slds-text-heading_small">&nbsp;{scoreLabel}</span>
+                    </p>
+                </div>
+
+                <!-- Primary button -->
+                <div class="slds-m-bottom_medium">
+                    <lightning-button
+                        variant="brand"
+                        label="View Chart &amp; Generate PDF"
+                        icon-name="utility:chart"
+                        onclick={handleViewChartAndPdf}
+                        disabled={isGenerating}>
+                    </lightning-button>
+                    <template if:true={isGenerating}>
+                        <span class="slds-m-left_small">
+                            <lightning-spinner alternative-text="Building..." size="small"></lightning-spinner>
+                        </span>
+                    </template>
+                </div>
+
+                <!-- Radar chart — shown after button click -->
+                <template if:true={showChart}>
+                    <div class="chart-section">
+                        <p class="slds-text-heading_small slds-m-bottom_small">
+                            Readiness radar
+                        </p>
+                        <div lwc:dom="manual" class="svg-container"></div>
+
+                        <!-- Score legend -->
+                        <div class="slds-grid slds-wrap slds-gutters_small slds-m-top_medium">
+                            <template for:each={legendItems} for:item="item">
+                                <div key={item.id}
+                                     class="slds-col slds-size_1-of-2 slds-medium-size_1-of-5 slds-m-bottom_small">
+                                    <div class="legend-card slds-text-align_center">
+                                        <p class="slds-text-body_small slds-text-color_weak">
+                                            {item.name}
+                                        </p>
+                                        <p class="slds-text-heading_small slds-m-top_xx-small"
+                                           style={item.colorStyle}>{item.score}</p>
+                                        <div class="bar-bg">
+                                            <div class="bar-fill" style={item.barStyle}></div>
+                                        </div>
+                                        <p class="slds-text-body_small slds-m-top_xx-small"
+                                           style={item.colorStyle}>{item.statusLabel}</p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+            </template>
+
+            <!-- Error -->
+            <template if:true={errorMessage}>
+                <div class="slds-p-around_medium">
+                    <p class="slds-text-color_error">{errorMessage}</p>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

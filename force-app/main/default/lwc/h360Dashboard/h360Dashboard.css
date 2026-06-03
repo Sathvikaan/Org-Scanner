@@ -1,0 +1,519 @@
+/* ── Host ─────────────────────────────────────────────────────────── */
+:host {
+    display: block;
+}
+
+/* ── Shared card shell ────────────────────────────────────────────── */
+.scanner-card {
+    max-width: 480px;
+    margin: 2rem auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.08);
+}
+
+/* ── Card header strip ────────────────────────────────────────────── */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    border-bottom: none;
+}
+
+.header-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.header-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.2px;
+}
+
+.header-sub {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ── Card body ────────────────────────────────────────────────────── */
+.card-body {
+    padding: 2.5rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.scanning-body {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+}
+
+/* ── Body icon ────────────────────────────────────────────────────── */
+.body-icon-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+
+.error-icon-wrap {
+    margin-bottom: 1.5rem;
+}
+
+/* ── Body text ────────────────────────────────────────────────────── */
+.body-title {
+    margin: 0 0 0.5rem;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.body-sub {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.6;
+    max-width: 320px;
+}
+
+.error-msg {
+    color: #dc2626;
+}
+
+/* ── Divider ──────────────────────────────────────────────────────── */
+.divider {
+    width: 100%;
+    height: 1px;
+    background: #f3f4f6;
+    margin: 1.75rem 0;
+}
+
+/* ── Colourful scan type tile grid ───────────────────────────────── */
+.tile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 1.75rem;
+}
+
+.tile {
+    border-radius: 10px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+}
+
+.tile-apex {
+    background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+}
+
+.tile-flow {
+    background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+}
+
+.tile-meta {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+}
+
+.tile-integ {
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+}
+
+.tile-icon {
+    flex-shrink: 0;
+}
+
+.tile-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* ── Scan / action buttons ────────────────────────────────────────── */
+.button-wrap {
+    width: 100%;
+}
+
+.scan-btn {
+    width: 100%;
+    display: block;
+}
+
+.scan-btn .slds-button {
+    width: 100%;
+    justify-content: center;
+}
+
+/* ── Progress bar (scanning state) ───────────────────────────────── */
+.progress-wrap {
+    width: 100%;
+    max-width: 320px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #f3f4f6;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #0ea5e9);
+    transition: width 1s ease;
+}
+
+.progress-pct {
+    font-size: 11px;
+    color: #9ca3af;
+    text-align: right;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ── Score banner ─────────────────────────────────────────────────── */
+.score-banner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    border-radius: 14px;
+    padding: 1.5rem 2rem;
+    margin: 1.25rem 1.25rem 0;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+}
+
+.score-left {
+    min-width: 120px;
+    text-align: center;
+}
+
+.score-label {
+    margin: 0 0 4px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+}
+
+.score-number {
+    margin: 0;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1;
+    color: #ffffff !important;
+}
+
+.score-denom {
+    font-size: 18px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+    margin-left: 2px;
+}
+
+.score-tag {
+    margin: 6px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.score-stats {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    flex: 1;
+    min-width: 90px;
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-num {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.stat-red .stat-num {
+    color: #fca5a5;
+}
+
+.stat-blue .stat-num {
+    color: #bae6fd;
+}
+
+.stat-lab {
+    margin: 0;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+}
+
+/* ── Section label row ────────────────────────────────────────────── */
+.section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 1.25rem 1.25rem 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.scan-again-btn {
+    margin-left: auto;
+}
+
+/* ── Category cards ───────────────────────────────────────────────── */
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    padding: 0 1.25rem;
+}
+
+.cat-card {
+    background: #ffffff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: left;
+}
+
+.cat-card:hover {
+    border-color: #a5b4fc;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.12);
+    transform: translateY(-2px);
+}
+
+.cat-icon-wrap {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.cat-name {
+    margin: 0 0 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #9ca3af;
+    font-weight: 700;
+}
+
+.cat-score {
+    margin: 0 0 10px;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.cat-bar-track {
+    background: #f3f4f6;
+    border-radius: 999px;
+    height: 5px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.cat-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 1s ease;
+}
+
+.cat-status {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    display: inline-block;
+}
+
+/* ── Filter row ───────────────────────────────────────────────────── */
+.filters-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    padding: 0 1.25rem 1rem;
+}
+
+.filter-item {
+    min-width: 0;
+}
+
+/* ── Findings ─────────────────────────────────────────────────────── */
+.findings-wrap {
+    padding: 0 1.25rem 1.25rem;
+}
+
+.findings-count {
+    margin: 0 0 0.75rem;
+    font-size: 12px;
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+.empty-findings {
+    text-align: center;
+    padding: 3rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background: #f9fafb;
+    border-radius: 10px;
+    border: 1.5px dashed #d1d5db;
+}
+
+.empty-msg {
+    margin: 0;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* ── Modal ────────────────────────────────────────────────────────── */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9000;
+    padding: 1rem;
+}
+
+.modal-box {
+    background: #ffffff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #f3f4f6;
+    gap: 12px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+.modal-title {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.modal-meta {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.modal-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-section-label {
+    margin: 0 0 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #9ca3af;
+    font-weight: 700;
+}
+
+.modal-text {
+    margin: 0 0 1.25rem;
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.6;
+}
+
+.modal-meta-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f3f4f6;
+    flex-wrap: wrap;
+}
+
+.modal-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.modal-effort {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #f3f4f6;
+    display: flex;
+    justify-content: flex-end;
+    background: #fafafa;
+}

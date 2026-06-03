@@ -1,0 +1,95 @@
+<template>
+    <lightning-card title="Headless 360 — Readiness Radar" icon-name="utility:chart">
+        <div class="slds-p-around_medium">
+
+            <!-- SVG Radar Chart -->
+            <svg viewBox="0 0 500 520"
+                 xmlns="http://www.w3.org/2000/svg"
+                 style="width:100%;max-width:480px;display:block;margin:0 auto">
+
+                <!-- Grid polygons at 25 / 50 / 75 / 100 -->
+                <template for:each={chartData.grids} for:item="grid">
+                    <polygon key={grid.id}
+                             points={grid.points}
+                             fill="none"
+                             stroke="#e5e7eb"
+                             stroke-width="1"/>
+                </template>
+
+                <!-- Axis lines from centre to each vertex -->
+                <template for:each={chartData.axes} for:item="axis">
+                    <line key={axis.id}
+                          x1={axis.x1} y1={axis.y1}
+                          x2={axis.x2} y2={axis.y2}
+                          stroke="#d1d5db"
+                          stroke-width="1"/>
+                </template>
+
+                <!-- Data polygon (filled) -->
+                <polygon points={chartData.dataPoints}
+                         fill="#6366f1"
+                         fill-opacity="0.22"
+                         stroke="#6366f1"
+                         stroke-width="2.5"
+                         stroke-linejoin="round"/>
+
+                <!-- Dot on each axis vertex -->
+                <template for:each={chartData.dots} for:item="dot">
+                    <circle key={dot.id}
+                            cx={dot.x} cy={dot.y} r="5"
+                            fill="#6366f1"
+                            stroke="#fff"
+                            stroke-width="2"/>
+                </template>
+
+                <!-- Category name labels -->
+                <template for:each={chartData.labels} for:item="lbl">
+                    <text key={lbl.nameId}
+                          x={lbl.x} y={lbl.nameY}
+                          text-anchor={lbl.anchor}
+                          font-size="13"
+                          font-family="sans-serif"
+                          fill="#111827">{lbl.name}</text>
+                    <text key={lbl.scoreId}
+                          x={lbl.x} y={lbl.scoreY}
+                          text-anchor={lbl.anchor}
+                          font-size="13"
+                          font-weight="700"
+                          font-family="sans-serif"
+                          fill={lbl.color}>{lbl.scoreText}</text>
+                </template>
+
+                <!-- Grid level labels (25 / 50 / 75 / 100) -->
+                <template for:each={chartData.levelLabels} for:item="lvl">
+                    <text key={lvl.id}
+                          x={lvl.x} y={lvl.y}
+                          text-anchor="start"
+                          font-size="9"
+                          font-family="sans-serif"
+                          fill="#9ca3af">{lvl.text}</text>
+                </template>
+
+            </svg>
+
+            <!-- Legend row below the chart -->
+            <div class="slds-grid slds-wrap slds-gutters_small slds-p-top_medium">
+                <template for:each={chartData.legend} for:item="item">
+                    <div key={item.id}
+                         class="slds-col slds-size_1-of-2 slds-medium-size_1-of-5 slds-m-bottom_small">
+                        <div class="slds-box slds-text-align_center legend-card">
+                            <p class="slds-text-body_small slds-text-color_weak">{item.name}</p>
+                            <p class="slds-text-heading_small slds-m-top_xx-small"
+                               style={item.colorStyle}>{item.score}</p>
+                            <div class="bar-bg slds-m-top_xx-small">
+                                <div class="bar-fill" style={item.barFillStyle}></div>
+                            </div>
+                            <p class="slds-text-body_small slds-m-top_xx-small"
+                               style={item.colorStyle}>{item.status}</p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>
